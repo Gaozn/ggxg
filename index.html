@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>双策略选股工作台 · 六维共振 / 断板低吸</title>
+<title>发财梦</title>
 <style>
   :root{
     --bg:#080B12; --bg2:#0C111B;
@@ -34,15 +34,12 @@
   header h1 span{color:var(--accent)}
   .mark{width:34px;height:34px;border-radius:10px;border:1px solid rgba(243,93,43,.58);color:var(--accent);display:grid;place-items:center;flex:none}
   .mark svg{width:25px;height:25px;display:block}
-  .badge{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent2);background:var(--accent-soft);border:1px solid rgba(243,93,43,.4);border-radius:999px;padding:2px 10px;letter-spacing:.5px}
-  header .sub{color:var(--sub);font-size:12.5px;margin-top:7px;letter-spacing:.2px}
   header .meta{color:var(--sub);font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
   /* Tab 切换 */
   .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
   .tab{background:rgba(255,255,255,.024);border:1px solid var(--line);color:var(--sub);border-radius:12px;padding:10px 18px;font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:8px}
   .tab:hover{background:rgba(255,255,255,.06);color:var(--text)}
   .tab.active{background:var(--accent);color:var(--ink);border-color:var(--accent);box-shadow:0 6px 18px rgba(243,93,43,.22)}
-  .tab .t-desc{font-size:11px;font-weight:400;opacity:.75}
   .pane{display:none}
   .pane.active{display:block}
   /* 卡片 */
@@ -119,10 +116,6 @@
   .toolbar .meta{color:var(--sub);font-size:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
   .toolbar .meta b{color:var(--text);font-weight:600}
   .dotlive{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:5px;vertical-align:1px}
-  .search{margin-left:auto;position:relative}
-  .search input{height:34px;width:210px;padding:0 10px 0 30px;background:#0A0E16;border:1px solid var(--line);border-radius:10px;font-size:13px;outline:none;color:var(--text)}
-  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(243,93,43,.16)}
-  .search::before{content:"⌕";position:absolute;left:10px;top:5px;font-size:15px;color:var(--faint)}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
   .stat{background:rgba(255,255,255,.02);border:1px solid var(--line2);border-radius:13px;padding:11px 14px;cursor:pointer;transition:.15s;position:relative;overflow:hidden}
   .stat:hover{border-color:var(--line);transform:translateY(-1px)}
@@ -183,8 +176,6 @@
     body{padding:14px 10px}
     .panel{padding:14px}
     header h1{font-size:19px}
-    .search{margin-left:0;width:100%}
-    .search input{width:100%}
   }
 </style>
 </head>
@@ -197,17 +188,16 @@
         <span class="mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" fill="none"><path d="M8 38h12l6-22 9 34 8-26 6 14h7" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        双策略选股工作台 <span>共振 × 低吸</span> <span class="badge">DUAL</span>
+        发财梦
       </h1>
-      <div class="sub">六维共振：趋势·量能·筹码·资金·基本面·板块涨停　｜　断板低吸：连板断板后的反包候选分层　｜　纯前端直连公开行情接口，无需后端</div>
     </div>
     <div class="meta" id="clock"></div>
   </header>
 
   <!-- ========== Tab 切换 ========== -->
   <nav class="tabs">
-    <button class="tab active" data-tab="dim">📊 六维共振 <span class="t-desc">趋势/筹码/资金/财报/板块</span></button>
-    <button class="tab" data-tab="db">⚡ 断板低吸 <span class="t-desc">连板断板 · 分层筛选</span></button>
+    <button class="tab active" data-tab="dim">📊 六维共振</button>
+    <button class="tab" data-tab="db">⚡ 断板低吸</button>
   </nav>
 
   <!-- ==================== 面板一：六维共振 ==================== -->
@@ -216,11 +206,9 @@
       <div class="toolbar">
         <div class="meta">
           <span><span class="dotlive"></span><b id="dim-metaState">未开始扫描</b></span>
-          <span id="dim-cfgSummary">条件参数见右上角「设置」面板</span>
         </div>
         <div class="btns">
           <button class="ghost sm" id="dim-btnCfg">⚙ 设置</button>
-          <button class="ghost sm" id="dim-btnCopyCode">复制代码</button>
           <button class="ghost sm" id="dim-btnCopyName">复制名称</button>
           <button class="ghost sm" id="dim-btnCsv">导出 CSV</button>
           <button class="ghost" id="dim-btnStop" disabled>中止</button>
@@ -271,16 +259,14 @@ COST/WINNER 为通达信筹码分布函数的本地复现，与通达信内置�
     <div class="panel">
       <div class="toolbar">
         <div class="meta">
-          <span><span class="dotlive"></span><b id="db-metaDate">尚未取数</b></span>
+          <span><span class="dotlive"></span><b id="db-metaDate">未开始扫描</b></span>
           <span id="db-layerFilterInfo"></span>
         </div>
-        <div class="search"><input id="db-q" placeholder="搜索代码 / 名称" autocomplete="off"></div>
         <div class="btns">
           <button class="ghost sm" id="db-btnCfg">⚙ 设置</button>
-          <button class="ghost sm" id="db-btnCopyCode">复制代码</button>
           <button class="ghost sm" id="db-btnCopyName">复制名称</button>
           <button class="ghost sm" id="db-btnCsv">导出 CSV</button>
-          <button id="db-btnScan">▶ 开始选股</button>
+          <button id="db-btnScan">▶ 开始扫描</button>
         </div>
       </div>
       <div class="stats" id="db-stats"></div>
@@ -986,7 +972,6 @@ const DIM = (() => {
     q('#dim-btnScan').addEventListener('click', () => { if (!q('#dim-btnScan').disabled) runScan(); });
     q('#dim-btnStop').addEventListener('click', () => { STOP = true; q('#dim-btnStop').disabled = true; log('已请求中止，等待当前批次结束…'); });
     q('#dim-btnCsv').addEventListener('click', exportCsv);
-    q('#dim-btnCopyCode').addEventListener('click', () => copyList(LAST_HITS.map(r => r.code), '代码'));
     q('#dim-btnCopyName').addEventListener('click', () => copyList(LAST_HITS.map(r => r.name), '名称'));
     q('#dim-btnCfg').addEventListener('click', openCfg);
     q('#dim-btnCfgCancel').addEventListener('click', closeCfg);
@@ -1787,10 +1772,8 @@ const DB = (() => {
     q("#db-btnCfgReset").onclick = () => { CFG = Object.assign({}, CFG_DEFAULTS); openCfg(); };
     q("#db-mask").onclick = e => { if (e.target.id === "db-mask") closeCfg(); };
     q("#db-btnCsv").onclick = exportCSV;
-    q("#db-btnCopyCode").onclick = () => copyList(visibleRows().map(r => r.code), "代码");
     q("#db-btnCopyName").onclick = () => copyList(visibleRows().map(r => r.name), "名称");
     q("#db-btnCloseDrawer").onclick = () => { q("#db-drawer").classList.remove("open"); CUR_ROW = null; render(); };
-    q("#db-q").oninput = e => { QUERY = e.target.value; render(); };
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") { closeCfg(); q("#db-drawer").classList.remove("open"); CUR_ROW = null; render(); }
       if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) runScan();
