@@ -48,6 +48,13 @@
   .panel-title{font-size:12px;color:var(--sub);margin-bottom:13px;letter-spacing:1.2px;display:flex;align-items:center;gap:9px;text-transform:uppercase}
   .panel-title::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--accent)}
   .panel-title .right{margin-left:auto;display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0}
+  /* 结果区内的分节头 */
+  .res-sec{border-top:1px solid var(--line2)}
+  .sec-head{display:flex;align-items:center;gap:6px;width:100%;padding:10px 0;background:none;border:0;color:var(--sub);font-family:inherit;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer}
+  .sec-head:hover{color:var(--text)}
+  .sec-head.static{cursor:default}
+  .sec-head.static:hover{color:var(--sub)}
+  .sec-body{padding:0 0 13px}
   .btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   button{
     background:var(--accent);border:none;color:var(--ink);border-radius:12px;padding:9px 20px;font-size:13px;cursor:pointer;font-weight:700;letter-spacing:.3px;
@@ -67,7 +74,7 @@
   .stagerow{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);gap:12px}
   .stagerow .pct{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
   .logbox{max-height:110px;overflow:auto;font:11.5px/1.75 var(--mono);color:var(--faint);margin-top:10px;padding-top:9px;border-top:1px dashed var(--line2)}
-  .prog-card.collapsed .bar,.prog-card.collapsed .stagerow,.prog-card.collapsed .logbox{display:none}
+  .sec-body .bar{margin-top:2px}
   /* 漏斗 */
   .funnel{display:flex;gap:10px;flex-wrap:wrap}
   .fitem{flex:1;min-width:110px;background:rgba(255,255,255,.02);border:1px solid var(--line2);border-radius:13px;padding:11px 13px;position:relative;overflow:hidden;transition:transform .15s,border-color .15s}
@@ -289,8 +296,6 @@
           <span><span class="dotlive"></span><b id="dim-metaState">未开始扫描</b></span>
         </div>
         <div class="btns">
-          <button class="ghost sm" id="dim-btnCopyName">复制名称</button>
-          <button class="ghost sm" id="dim-btnCsv">导出 CSV</button>
           <button class="ghost" id="dim-btnStop" disabled>中止</button>
           <button id="dim-btnScan">▶ 开始扫描</button>
         </div>
@@ -302,17 +307,22 @@
       <div class="meta-line" id="dim-meta"></div>
     </div>
 
-    <div class="panel prog-card" id="dim-progCard" style="display:none">
-      <div class="panel-title">扫描进度</div>
-      <div class="bar"><i id="dim-bar"></i></div>
-      <div class="stagerow"><span id="dim-stage">准备中…</span><span class="pct" id="dim-pct">0%</span></div>
-      <div class="logbox" id="dim-log"></div>
-    </div>
-
     <div class="panel" id="dim-resultCard">
       <div class="panel-title">
         <span>扫描结果 <span id="dim-cnt" style="color:var(--faint);font-weight:400"></span></span>
+        <button class="ghost sm" id="dim-btnCopyName">复制名称</button>
+        <button class="ghost sm" id="dim-btnCsv">导出 CSV</button>
       </div>
+
+      <div class="res-sec" id="dim-progSec" style="display:none">
+        <div class="sec-head static">扫描进度</div>
+        <div class="sec-body">
+          <div class="bar"><i id="dim-bar"></i></div>
+          <div class="stagerow"><span id="dim-stage">准备中…</span><span class="pct" id="dim-pct">0%</span></div>
+          <div class="logbox" id="dim-log"></div>
+        </div>
+      </div>
+
       <div id="dim-result"><div class="empty"><b>还没有结果</b>设置好扫描参数后点「开始扫描」。全市场约 5000 只，视网速约 1~3 分钟</div></div>
     </div>
 
@@ -350,8 +360,6 @@ COST/WINNER 为通达信筹码分布函数的本地复现，与通达信内置�
           <span id="db-layerFilterInfo"></span>
         </div>
         <div class="btns">
-          <button class="ghost sm" id="db-btnCopyName">复制名称</button>
-          <button class="ghost sm" id="db-btnCsv">导出 CSV</button>
           <button id="db-btnScan">▶ 开始扫描</button>
         </div>
       </div>
@@ -359,6 +367,21 @@ COST/WINNER 为通达信筹码分布函数的本地复现，与通达信内置�
     </div>
 
     <div class="panel" id="db-resultCard">
+      <div class="panel-title">
+        <span>扫描结果 <span id="db-cnt" style="color:var(--faint);font-weight:400"></span></span>
+        <button class="ghost sm" id="db-btnCopyName">复制名称</button>
+        <button class="ghost sm" id="db-btnCsv">导出 CSV</button>
+      </div>
+
+      <div class="res-sec" id="db-progSec" style="display:none">
+        <div class="sec-head static">扫描进度</div>
+        <div class="sec-body">
+          <div class="bar"><i id="db-bar"></i></div>
+          <div class="stagerow"><span id="db-stat">就绪</span><span class="pct" id="db-statExtra"></span></div>
+          <div class="logbox" id="db-log"></div>
+        </div>
+      </div>
+
       <div class="table-scroll">
         <table>
           <thead><tr id="db-thead"></tr></thead>
@@ -372,19 +395,12 @@ COST/WINNER 为通达信筹码分布函数的本地复现，与通达信内置�
       <div class="legend">分层：① 潜在低吸（待反包确认）　② 观察（有瑕疵）　③ 风险排除（硬伤）　④ 超窗口跟踪　|　点击行查看明细</div>
     </div>
 
-    <div class="panel prog-card" id="db-progCard" style="display:none">
-      <div class="panel-title">扫描进度</div>
-      <div class="bar"><i id="db-bar"></i></div>
-      <div class="stagerow"><span id="db-stat">就绪</span><span class="pct" id="db-statExtra"></span></div>
-      <div class="logbox" id="db-log"></div>
-    </div>
-
     <div class="panel">
       <details>
         <summary>查看断板低吸规则与分层口径</summary>
         <div class="formula">【形态】近窗口内出现 ≥ 连板高度 的连续涨停，今日未涨停；断板之后未再次涨停（未反包）；断板后第 N 天落在有效窗口 / 跟踪上限内。
-【③ 风险排除（硬伤）】断板日或当日换手 &gt; 换手硬伤；振幅 &gt; 振幅硬伤；流通市值 &gt; 流通警示；量能比 ≥ 缩量阈值（放量）；量能比 ≥ 爆量阈值（爆天量）；摸高刷低 S5；最低价跌破 MA5×0.97。
-【② 观察（瑕疵）】当日换手 &gt; 换手最佳；流通市值 &gt; 流通上限；盘中刺破 MA5；量能比 0.8~缩量阈值（缩量不充分）。
+【③ 风险排除（硬伤）】断板日或当日换手 &gt; 换手硬伤；振幅 &gt; 振幅硬伤；流通市值 &gt; 流通上限；量能比 ≥ 缩量阈值（放量）；量能比 ≥ 爆量阈值（爆天量）；摸高刷低 S5；最低价跌破 MA5×0.97。
+【② 观察（瑕疵）】当日换手 &gt; 换手最佳；盘中刺破 MA5；量能比 0.8~缩量阈值（缩量不充分）。
 【① 潜在低吸】无硬伤、无瑕疵、仍在有效窗口内；须等「反包涨停」确认才算买点。
 【④ 超窗口跟踪】无硬伤瑕疵但已超出有效窗口、未超跟踪上限。
 量能比 = 当日成交额 ÷ 近 20 日（不含当日）最高成交额。</div>
@@ -495,11 +511,14 @@ const DIM = (() => {
     q('#dim-strict').checked = CFG_DEFAULTS.strict;
   }
 
-  function placeProgress() {
-    const card = q('#dim-progCard');
-    if (!card) return;
-    const rc = q('#dim-resultCard');
-    if (rc) rc.before(card);
+  function showProg(on) {
+    const el = q('#dim-progSec');
+    if (el) el.style.display = on ? '' : 'none';
+  }
+
+  function updateCnt() {
+    const cnt = q('#dim-cnt');
+    if (cnt) cnt.textContent = LAST_HITS.length ? `共 ${LAST_HITS.length} 只` : '';
   }
 
   /* ---------- JSONP / 并发池 ---------- */
@@ -854,9 +873,9 @@ const DIM = (() => {
       excludeST: q('#dim-excludeST').checked,
       strict: q('#dim-strict').checked,
     };
-    q('#dim-progCard').classList.remove('collapsed');
-    q('#dim-progCard').style.display = '';
-    placeProgress();
+    showProg(true);
+    LAST_HITS = [];
+    updateCnt();
     q('#dim-funnelCard').style.display = 'none';
     q('#dim-result').innerHTML = '<div class="empty"><span class="spin"></span>正在拉取全市场行情…</div>';
     q('#dim-btnScan').disabled = true;
@@ -963,8 +982,7 @@ const DIM = (() => {
     } finally {
       q('#dim-btnScan').disabled = false;
       q('#dim-btnStop').disabled = true;
-      q('#dim-progCard').classList.add('collapsed');
-      placeProgress();
+      showProg(false);
     }
   }
 
@@ -990,6 +1008,7 @@ const DIM = (() => {
     q('#dim-btnCsv').addEventListener('click', exportCsv);
     q('#dim-btnCopyName').addEventListener('click', () => copyList(LAST_HITS.map(r => r.name), '名称'));
     q('#dim-btnCfgReset').addEventListener('click', () => { resetCfg(); toast('已恢复默认参数'); });
+    updateCnt();
   }
   return { init };
 })();
@@ -1006,10 +1025,10 @@ const DB = (() => {
   const q = s => document.querySelector(s);
   const ymd = d => d.replace(/-/g, "");
 
-  const CFG_KEY = "dbxx_cfg_v1";
+  const CFG_KEY = "dbxx_cfg_v2";
   const CFG_DEFAULTS = {
-    board: "main", limit_n: 3, window: 3, track_window: 10,
-    cap_max: 50, cap_watch: 60, turn_best: 10, turn_hard: 25,
+    board: "main", limit_n: 2, window: 3, track_window: 10,
+    cap_max: 1000, turn_best: 10, turn_hard: 25,
     amp_hard: 15, vol_shrink: 1.0, vol_blow: 2.0
   };
   const LAYER_COLOR = { 1: "var(--l1)", 2: "var(--l2)", 3: "var(--l3)", 4: "var(--l4)" };
@@ -1037,11 +1056,14 @@ const DB = (() => {
   }
   function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} }
 
-  function placeProgress() {
-    const card = q("#db-progCard");
-    if (!card) return;
-    const rc = q("#db-resultCard");
-    if (rc) rc.before(card);
+  function showProg(on) {
+    const el = q("#db-progSec");
+    if (el) el.style.display = on ? "" : "none";
+  }
+
+  function updateCnt() {
+    const cnt = q("#db-cnt");
+    if (cnt) cnt.textContent = ROWS.length ? `共 ${ROWS.length} 只` : "";
   }
 
   /* ---------- 板块 / 涨停幅度 ---------- */
@@ -1356,7 +1378,7 @@ const DB = (() => {
     if (brkTurn > +cfg.turn_hard) hard.push(`断板日换手${brkTurn.toFixed(1)}%>${(+cfg.turn_hard).toFixed(0)}%`);
     if (turn > +cfg.turn_hard)     hard.push(`当日换手${turn.toFixed(1)}%>${(+cfg.turn_hard).toFixed(0)}%`);
     if (amp > +cfg.amp_hard)       hard.push(`振幅${amp.toFixed(1)}%>${(+cfg.amp_hard).toFixed(0)}%`);
-    if (cap > +cfg.cap_watch)      hard.push(`流通${cap.toFixed(1)}亿>${(+cfg.cap_watch).toFixed(0)}亿`);
+    if (cap > +cfg.cap_max)        hard.push(`流通${cap.toFixed(1)}亿>${(+cfg.cap_max).toFixed(0)}亿`);
     if (s2) hard.push(`放量(量能比${volRatio.toFixed(2)})`);
     if (s6) hard.push(`爆天量(量能比${volRatio.toFixed(2)})`);
     if (s5) hard.push("S5摸高刷低");
@@ -1364,7 +1386,6 @@ const DB = (() => {
 
     const flaws = [];
     if (turn > +cfg.turn_best) flaws.push(`当日换手${turn.toFixed(1)}%>${(+cfg.turn_best).toFixed(0)}%`);
-    if (cap > +cfg.cap_max)    flaws.push(`流通${cap.toFixed(1)}亿>${(+cfg.cap_max).toFixed(0)}亿`);
     if (low >= ma5 * 0.97 && low < ma5) flaws.push("盘中破5日线");
     if (volRatio >= 0.8 && volRatio < +cfg.vol_shrink) flaws.push("缩量不充分");
 
@@ -1425,9 +1446,9 @@ const DB = (() => {
     q("#db-log").innerHTML = "";
     q("#db-btnScan").disabled = true;
     q("#db-empty").style.display = "none";
-    q("#db-progCard").classList.remove("collapsed");
-    q("#db-progCard").style.display = "";
-    placeProgress();
+    showProg(true);
+    ROWS = [];
+    updateCnt();
     setProgress(0.02);
 
     try {
@@ -1497,7 +1518,7 @@ const DB = (() => {
       if (!Object.keys(snaps).length) throw new Error("行情快照接口无响应（qt.gtimg.cn 被拦截），请稍后重试或检查网络");
       setProgress(0.6);
 
-      const capCeil = +CFG.cap_watch * 1.3;
+      const capCeil = +CFG.cap_max * 1.3;
       const pass = [];
       for (const it of cand) {
         const s = snaps[it.code];
@@ -1539,8 +1560,7 @@ const DB = (() => {
     } finally {
       SCANNING = false;
       q("#db-btnScan").disabled = false;
-      q("#db-progCard").classList.add("collapsed");
-      placeProgress();
+      showProg(false);
     }
   }
 
@@ -1598,6 +1618,8 @@ const DB = (() => {
     renderStats();
     const rows = visibleRows();
     const tb = q("#db-tbody");
+    const cntEl = q("#db-cnt");
+    if (cntEl) cntEl.textContent = ROWS.length ? `共 ${ROWS.length} 只` : "";
     if (!ROWS.length) { tb.innerHTML = ""; q("#db-empty").style.display = ""; return; }
     q("#db-empty").style.display = rows.length ? "none" : "";
     if (!rows.length) {
@@ -1681,7 +1703,7 @@ const DB = (() => {
       ${kv("断板日", `${r.brk_date}　<small>断板后第 ${r.d} 天</small>`)}
       ${kv("换手率", `${fmt(r.turn)}%　<small>最佳≤${CFG.turn_best}%，硬伤&gt;${CFG.turn_hard}%</small>`)}
       ${kv("断板日换手", `${fmt(r.brk_turn)}%　<small>断板当天是否放量出货</small>`)}
-      ${kv("流通市值", `${fmt(r.cap, 2)} 亿　<small>上限 ${CFG.cap_max} 亿 / 警示 ${CFG.cap_watch} 亿</small>`)}
+      ${kv("流通市值", `${fmt(r.cap, 2)} 亿　<small>上限 ${CFG.cap_max} 亿</small>`)}
       ${kv("振幅", `${fmt(r.amp)}%　<small>硬伤&gt;${CFG.amp_hard}%</small>`)}
       ${kv("MA5 / 当日最低", `${fmt(r.ma5)} / ${fmt(r.low)}　<small style="color:${r.low < r.ma5 ? "var(--up)" : "var(--down)"}">${r.low < r.ma5 ? "破5日线" : "不破"}</small>`)}
       ${kv("量能比", `<b>${fmt(r.vol_ratio, 3)}</b>　<small>缩量&lt;${CFG.vol_shrink}，爆量≥${CFG.vol_blow}</small>`)}
@@ -1731,8 +1753,7 @@ const DB = (() => {
     { k: "limit_n",      label: "连板高度", type: "number", unit: "连板", hint: "近窗口内需出现的连续涨停天数" },
     { k: "window",       label: "有效窗口", type: "number", unit: "天",   hint: "断板后多少交易日内算「有效低吸池」" },
     { k: "track_window", label: "跟踪上限", type: "number", unit: "天",   hint: "超过有效窗口后，最多再跟踪几天；再久就丢弃" },
-    { k: "cap_max",      label: "流通上限", type: "number", unit: "亿" },
-    { k: "cap_watch",    label: "流通警示", type: "number", unit: "亿",   hint: "超过记硬伤；粗筛时按 ×1.3 直接剔除" },
+    { k: "cap_max",      label: "流通上限", type: "number", unit: "亿",   hint: "流通市值超过该值即记硬伤（③ 风险排除），等同于你的市值上限" },
     { k: "turn_best",    label: "换手最佳", type: "number", unit: "%",    hint: "超过记瑕疵（② 观察）" },
     { k: "turn_hard",    label: "换手硬伤", type: "number", unit: "%",    hint: "超过记硬伤（③ 风险排除）" },
     { k: "amp_hard",     label: "振幅硬伤", type: "number", unit: "%" },
@@ -1782,11 +1803,14 @@ const DB = (() => {
 
   function init() {
     renderCfg();
+    updateCnt();
     q("#db-btnScan").onclick = runScan;
     q("#db-btnCfgReset").onclick = () => {
-      CFG = Object.assign({}, CFG_DEFAULTS); saveCfg(); renderCfg();
+      CFG = Object.assign({}, CFG_DEFAULTS); saveCfg(); renderCfg(); updateCnt();
       toast("已恢复默认参数");
     };
+    q("#db-cfgBody").addEventListener("input", () => { CFG = readCfg(); });
+    q("#db-cfgBody").addEventListener("change", () => { CFG = readCfg(); });
     q("#db-btnCsv").onclick = exportCSV;
     q("#db-btnCopyName").onclick = () => copyList(visibleRows().map(r => r.name), "名称");
     q("#db-btnCloseDrawer").onclick = () => { q("#db-drawer").classList.remove("open"); CUR_ROW = null; render(); };
