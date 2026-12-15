@@ -174,6 +174,15 @@
   .cfg-item .field-row{margin-bottom:4px}
   .cfg-item .field-row label{width:auto;flex:none;display:inline-flex;align-items:center;gap:4px}
   .cfg-item .hint{display:none;padding-left:0;margin:0}
+  /* 参数分组折叠 */
+  .cfg-group+.cfg-group{border-top:1px solid var(--line2)}
+  .cfg-ghead{display:flex;align-items:center;gap:7px;width:100%;padding:10px 0 8px;background:none;box-shadow:none;border:0;color:var(--sub);font-family:inherit;font-size:12px;letter-spacing:1.2px;cursor:pointer}
+  .cfg-ghead:hover{color:var(--text)}
+  .cfg-ghead .gnum{font-size:10.5px;color:var(--faint);letter-spacing:0;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:0 5px;line-height:16px}
+  .cfg-ghead .chev{margin-left:auto;font-size:10px;color:var(--faint);transition:transform .18s}
+  .cfg-ghead[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .cfg-gbody{padding:2px 0 6px}
+  .cfg-group:last-child .cfg-gbody{padding-bottom:0}
   /* 参数信息图标 */
   .info-ico{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--line);color:var(--sub);font-size:11px;line-height:1;cursor:help;flex:none}
   .info-ico--ph{visibility:hidden;background:transparent;cursor:default}
@@ -191,9 +200,16 @@
   ::-webkit-scrollbar-thumb{background:#222B3A;border-radius:5px}
   ::-webkit-scrollbar-thumb:hover{background:#334054}
   @media (max-width:640px){
-    body{padding:14px 10px}
-    .panel{padding:14px}
+    body{padding:12px 8px;background-attachment:scroll}
+    .panel{padding:12px}
     header h1{font-size:19px}
+    .cfg-grid{gap:9px 14px}
+    .cfg-item .field-row{margin-bottom:2px;gap:14px}
+    .field-row input,.field-row select{height:30px}
+    .field-row input{flex:0 0 56px;width:56px;padding:0 8px}
+    .field-row label{font-size:12px}
+    .cfg-ghead{padding:9px 0 7px}
+    .panel-title{margin-bottom:8px}
   }
 </style>
 </head>
@@ -225,66 +241,74 @@
         <span>扫描参数</span>
         <span class="right"><button class="ghost sm" id="dim-btnCfgReset">恢复默认</button></span>
       </div>
-      <div class="cfg-grid dim-cfg" id="dim-cfgBody">
-        <div class="cfg-item">
-          <div class="field-row">
-            <label>筹码集中度上限 <span class="info-ico">i<span class="info-pop">COST95-COST5 相对宽度，数值越小筹码越集中</span></span></label>
-            <input type="number" id="dim-chipw" value="12" step="0.5" min="1" max="50">
-            <span class="unit">%</span>
+      <div id="dim-cfgBody">
+        <div class="cfg-group" data-g="base">
+          <button class="cfg-ghead" type="button" aria-expanded="true"><span class="gt">基础条件</span><span class="gnum">6 项</span><span class="chev">▾</span></button>
+          <div class="cfg-gbody">
+            <div class="cfg-grid">
+                <div class="cfg-item">
+                  <div class="field-row">
+                    <label>筹码集中度上限 <span class="info-ico">i<span class="info-pop">COST95-COST5 相对宽度，数值越小筹码越集中</span></span></label>
+                    <input type="number" id="dim-chipw" value="12" step="0.5" min="1" max="50">
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+                <div class="cfg-item">
+                  <div class="field-row">
+                    <label>获利盘下限 WINNER(C) <span class="info-ico">i<span class="info-pop">WINNER(C) 高于该值，代表上方套牢盘较少（0.3 ~ 0.99）</span></span></label>
+                    <input type="number" id="dim-winner" value="0.75" step="0.05" min="0.3" max="0.99">
+                    <span class="unit"></span>
+                  </div>
+                </div>
+                <div class="cfg-item">
+                  <div class="field-row">
+                    <label>净流入下限 <span class="info-ico">i<span class="info-pop">收盘强于日内中位则计入净流入，否则计为流出</span></span></label>
+                    <input type="number" id="dim-netin" value="1" step="0.5" min="0.1">
+                    <span class="unit">亿</span>
+                  </div>
+                </div>
+                <div class="cfg-item">
+                  <div class="field-row">
+                    <label>放量倍数 <span class="info-ico">i<span class="info-pop">近 15 日内出现成交量 &gt; 前 5 日均量 × 该倍数</span></span></label>
+                    <input type="number" id="dim-volFactor" value="1.5" step="0.1" min="1">
+                    <span class="unit">倍</span>
+                  </div>
+                </div>
+                <div class="cfg-item">
+                  <div class="field-row">
+                    <label>板块涨停家数 <span class="info-ico">i<span class="info-pop">所属概念 / 行业板块当日涨停家数 ≥ 该阈值</span></span></label>
+                    <input type="number" id="dim-minzt" value="2" step="1" min="1" max="10">
+                    <span class="unit">家</span>
+                  </div>
+                </div>
+                <div class="cfg-item">
+                  <div class="field-row">
+                    <label>并发数 <span class="info-ico">i<span class="info-pop">同时请求的股票数量，网速偏慢时可调低</span></span></label>
+                    <input type="number" id="dim-conc" value="12" step="2" min="4" max="24">
+                    <span class="unit">路</span>
+                  </div>
+                </div>
+            </div>
           </div>
         </div>
 
-        <div class="cfg-item">
-          <div class="field-row">
-            <label>获利盘下限 WINNER(C) <span class="info-ico">i<span class="info-pop">WINNER(C) 高于该值，代表上方套牢盘较少（0.3 ~ 0.99）</span></span></label>
-            <input type="number" id="dim-winner" value="0.75" step="0.05" min="0.3" max="0.99">
-            <span class="unit"></span>
-          </div>
-        </div>
-
-        <div class="cfg-item">
-          <div class="field-row">
-            <label>净流入下限 <span class="info-ico">i<span class="info-pop">收盘强于日内中位则计入净流入，否则计为流出</span></span></label>
-            <input type="number" id="dim-netin" value="1" step="0.5" min="0.1">
-            <span class="unit">亿</span>
-          </div>
-        </div>
-
-        <div class="cfg-item">
-          <div class="field-row">
-            <label>放量倍数 <span class="info-ico">i<span class="info-pop">近 15 日内出现成交量 &gt; 前 5 日均量 × 该倍数</span></span></label>
-            <input type="number" id="dim-volFactor" value="1.5" step="0.1" min="1">
-            <span class="unit">倍</span>
-          </div>
-        </div>
-
-        <div class="cfg-item">
-          <div class="field-row">
-            <label>板块涨停家数 <span class="info-ico">i<span class="info-pop">所属概念 / 行业板块当日涨停家数 ≥ 该阈值</span></span></label>
-            <input type="number" id="dim-minzt" value="2" step="1" min="1" max="10">
-            <span class="unit">家</span>
-          </div>
-        </div>
-
-        <div class="cfg-item">
-          <div class="field-row">
-            <label>并发数 <span class="info-ico">i<span class="info-pop">同时请求的股票数量，网速偏慢时可调低</span></span></label>
-            <input type="number" id="dim-conc" value="12" step="2" min="4" max="24">
-            <span class="unit">路</span>
-          </div>
-        </div>
-
-        <div class="cfg-item cfg-item--full">
-          <div class="field-row check-row">
-            <label>排除风险股 <span class="info-ico">i<span class="info-pop">勾选后过滤名称含 ST、退 的个股</span></span></label>
-            <span class="check-wrap"><input type="checkbox" id="dim-excludeST" checked> 排除 ST / *ST / 退市</span>
-          </div>
-        </div>
-
-        <div class="cfg-item cfg-item--full">
-          <div class="field-row check-row">
-            <label>入选模式 <span class="info-ico">i<span class="info-pop">取消后可查看未完全达标、仅差个别条件的个股</span></span></label>
-            <span class="check-wrap"><input type="checkbox" id="dim-strict" checked> 严格模式：六维全部通过才入选</span>
+        <div class="cfg-group" data-g="mode">
+          <button class="cfg-ghead" type="button" aria-expanded="false"><span class="gt">过滤与模式</span><span class="gnum">2 项</span><span class="chev">▾</span></button>
+          <div class="cfg-gbody">
+            <div class="cfg-grid">
+                <div class="cfg-item cfg-item--full">
+                  <div class="field-row check-row">
+                    <label>排除风险股 <span class="info-ico">i<span class="info-pop">勾选后过滤名称含 ST、退 的个股</span></span></label>
+                    <span class="check-wrap"><input type="checkbox" id="dim-excludeST" checked> 排除 ST / *ST / 退市</span>
+                  </div>
+                </div>
+                <div class="cfg-item cfg-item--full">
+                  <div class="field-row check-row">
+                    <label>入选模式 <span class="info-ico">i<span class="info-pop">取消后可查看未完全达标、仅差个别条件的个股</span></span></label>
+                    <span class="check-wrap"><input type="checkbox" id="dim-strict" checked> 严格模式：六维全部通过才入选</span>
+                  </div>
+                </div>
+            </div>
           </div>
         </div>
       </div>
@@ -350,7 +374,7 @@ COST/WINNER 为通达信筹码分布函数的本地复现，与通达信内置�
         <span>扫描参数</span>
         <span class="right"><button class="ghost sm" id="db-btnCfgReset">恢复默认</button></span>
       </div>
-      <div class="cfg-grid" id="db-cfgBody"></div>
+      <div id="db-cfgBody"></div>
     </div>
 
     <div class="panel">
@@ -441,6 +465,28 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
 const fmt = (v, n = 2) => (v == null || isNaN(v)) ? "—" : Number(v).toFixed(n);
 const r2 = v => (typeof v === 'number' && isFinite(v)) ? Math.round(v * 100) / 100 : null;
 const r3 = v => (typeof v === 'number' && isFinite(v)) ? Math.round(v * 1000) / 1000 : null;
+
+/* 参数分组折叠：窄屏默认只展开第一组，展开状态按 key 记忆 */
+function mountCfgGroups(host, storeKey) {
+  if (!host) return;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storeKey) || "{}") || {}; } catch (e) { saved = {}; }
+  const narrow = window.matchMedia("(max-width: 760px)").matches;
+  host.querySelectorAll(".cfg-group").forEach((g, i) => {
+    const id = g.dataset.g, head = g.querySelector(".cfg-ghead"), body = g.querySelector(".cfg-gbody");
+    if (!head || !body) return;
+    const open = (id in saved) ? !!saved[id] : (narrow ? i === 0 : true);
+    head.setAttribute("aria-expanded", open ? "true" : "false");
+    body.hidden = !open;
+    head.addEventListener("click", () => {
+      const now = head.getAttribute("aria-expanded") === "true";
+      head.setAttribute("aria-expanded", now ? "false" : "true");
+      body.hidden = now;
+      saved[id] = now ? 0 : 1;
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+}
 
 function toast(msg) {
   const d = document.createElement('div');
@@ -1008,6 +1054,7 @@ const DIM = (() => {
     q('#dim-btnCsv').addEventListener('click', exportCsv);
     q('#dim-btnCopyName').addEventListener('click', () => copyList(LAST_HITS.map(r => r.name), '名称'));
     q('#dim-btnCfgReset').addEventListener('click', () => { resetCfg(); toast('已恢复默认参数'); });
+    mountCfgGroups(document.getElementById('dim-cfgBody'), 'dimxx_grp_v1');
     updateCnt();
   }
   return { init };
@@ -1762,15 +1809,30 @@ const DB = (() => {
     { k: "board",        label: "板块范围", type: "select", opts: [["main", "仅主板"], ["all", "主板+创业板+科创板"]] }
   ];
 
+  const CFG_GROUPS = [
+    { id: "base", title: "基础条件", keys: ["limit_n", "window", "track_window", "cap_max", "board"] },
+    { id: "risk", title: "风险与瑕疵阈值", keys: ["turn_best", "turn_hard", "amp_hard", "vol_shrink", "vol_blow"] }
+  ];
+
+  function cfgItemHtml(f) {
+    const v = CFG[f.k];
+    const input = f.type === "select"
+      ? `<select data-k="${f.k}">${f.opts.map(([val, lab]) => `<option value="${val}"${String(v) === val ? " selected" : ""}>${lab}</option>`).join("")}</select>`
+      : `<input type="number" step="any" min="0" data-k="${f.k}" value="${v}">`;
+    const ico = f.hint ? `<span class="info-ico">i<span class="info-pop">${esc(f.hint)}</span></span>` : `<span class="info-ico info-ico--ph"></span>`;
+    return `<div class="cfg-item"><div class="field-row"><label>${f.label}${ico}</label>${input}<span class="unit">${f.unit || ""}</span></div></div>`;
+  }
+
   function renderCfg() {
-    q("#db-cfgBody").innerHTML = CFG_FIELDS.map(f => {
-      const v = CFG[f.k];
-      const input = f.type === "select"
-        ? `<select data-k="${f.k}">${f.opts.map(([val, lab]) => `<option value="${val}"${String(v) === val ? " selected" : ""}>${lab}</option>`).join("")}</select>`
-        : `<input type="number" step="any" min="0" data-k="${f.k}" value="${v}">`;
-      const ico = f.hint ? `<span class="info-ico">i<span class="info-pop">${esc(f.hint)}</span></span>` : `<span class="info-ico info-ico--ph"></span>`;
-      return `<div class="cfg-item"><div class="field-row"><label>${f.label}${ico}</label>${input}<span class="unit">${f.unit || ""}</span></div></div>`;
+    const byKey = {}; CFG_FIELDS.forEach(f => { byKey[f.k] = f; });
+    q("#db-cfgBody").innerHTML = CFG_GROUPS.map((g, i) => {
+      const items = g.keys.map(k => byKey[k]).filter(Boolean).map(cfgItemHtml).join("");
+      return `<div class="cfg-group" data-g="${g.id}">`
+        + `<button class="cfg-ghead" type="button" aria-expanded="${i === 0 ? "true" : "false"}">`
+        + `<span class="gt">${g.title}</span><span class="gnum">${g.keys.length} 项</span><span class="chev">▾</span></button>`
+        + `<div class="cfg-gbody"><div class="cfg-grid">${items}</div></div></div>`;
     }).join("");
+    mountCfgGroups(q("#db-cfgBody"), "dbxx_grp_v1");
   }
 
   function readCfg() {
