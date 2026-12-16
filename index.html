@@ -76,6 +76,7 @@
   .logbox{max-height:110px;overflow:auto;font:11.5px/1.75 var(--mono);color:var(--faint);margin-top:10px;padding-top:9px;border-top:1px dashed var(--line2)}
   .sec-body .bar{margin-top:2px}
   /* 漏斗 */
+  #dim-funnelWrap{margin-top:14px;padding-top:14px;border-top:1px solid var(--line2)}
   .funnel{display:flex;gap:10px;flex-wrap:wrap}
   .fitem{flex:1;min-width:110px;background:#FAFBFD;border:1px solid var(--line2);border-radius:13px;padding:11px 13px;position:relative;overflow:hidden;transition:transform .15s,border-color .15s}
   .fitem:hover{transform:translateY(-2px);border-color:var(--line)}
@@ -124,6 +125,8 @@
   .toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
   .toolbar .meta{color:var(--sub);font-size:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
   .toolbar .meta b{color:var(--text);font-weight:600}
+  .cache-info{color:var(--faint);font-size:11.5px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;line-height:17px}
+  .cache-info:empty{display:none}
   .dotlive{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:5px;vertical-align:1px}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
   .stat{background:#FAFBFD;border:1px solid var(--line2);border-radius:13px;padding:11px 14px;cursor:pointer;transition:.15s;position:relative;overflow:hidden}
@@ -180,8 +183,10 @@
   .cfg-ghead{display:flex;align-items:center;gap:7px;width:100%;padding:10px 0 8px;background:none;box-shadow:none;border:0;color:var(--sub);font-family:inherit;font-size:12px;letter-spacing:1.2px;cursor:pointer}
   .cfg-ghead:hover{color:var(--text)}
   .cfg-ghead .gnum{font-size:10.5px;color:var(--faint);letter-spacing:0;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:0 5px;line-height:16px}
-  .cfg-ghead .chev{margin-left:auto;font-size:10px;color:var(--faint);transition:transform .18s}
-  .cfg-ghead[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .cfg-ghead .chev{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;color:var(--sub);background:var(--panel2);border:1px solid var(--line);transition:transform .22s ease,color .15s,background .15s}
+  .cfg-ghead .chev svg{width:13px;height:13px;display:block}
+  .cfg-ghead:hover .chev{color:var(--text);background:#EEF3FA}
+  .cfg-ghead[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--accent);background:rgba(243,93,43,.08);border-color:rgba(243,93,43,.28)}
   .cfg-gbody{padding:2px 0 6px}
   .cfg-group:last-child .cfg-gbody{padding-bottom:0}
   /* 参数信息图标 */
@@ -193,6 +198,9 @@
   .info-pop .row{margin-bottom:8px}
   .info-pop .row:last-child{margin-bottom:0}
   .info-pop .row b{color:var(--text);font-weight:600}
+  .cfg-checks{display:flex;gap:28px;flex-wrap:wrap;margin-top:4px;padding:14px 0 2px;border-top:1px solid var(--line2)}
+  .check-item{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;white-space:nowrap}
+  .check-item input{flex:0 0 auto;width:15px;height:15px;padding:0;margin:0;accent-color:var(--accent);cursor:pointer}
   .check-wrap{flex:1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;white-space:nowrap}
   .check-wrap input{flex:0 0 auto;width:15px;height:15px;padding:0;accent-color:var(--accent)}
   .toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:rgba(20,28,44,.94);color:#fff;padding:9px 16px;border-radius:10px;font-size:12.5px;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.4);border:1px solid var(--line);max-width:80vw}
@@ -244,7 +252,7 @@
       </div>
       <div id="dim-cfgBody">
         <div class="cfg-group" data-g="base">
-          <button class="cfg-ghead" type="button" aria-expanded="true"><span class="gt">基础条件</span><span class="gnum">6 项</span><span class="chev">▾</span></button>
+          <button class="cfg-ghead" type="button" aria-expanded="true"><span class="gt">基础条件</span><span class="gnum">6 项</span><span class="chev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 6.2L8 11l4.8-4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
           <div class="cfg-gbody">
             <div class="cfg-grid">
                 <div class="cfg-item">
@@ -256,7 +264,7 @@
                 </div>
                 <div class="cfg-item">
                   <div class="field-row">
-                    <label>获利盘下限 WINNER(C) <span class="info-ico">i<span class="info-pop">WINNER(C) 高于该值，代表上方套牢盘较少（0.3 ~ 0.99）</span></span></label>
+                    <label>获利盘下限 <span class="info-ico">i<span class="info-pop">获利盘占比高于该值，代表上方套牢盘较少（0.3 ~ 0.99）</span></span></label>
                     <input type="number" id="dim-winner" value="0.75" step="0.05" min="0.3" max="0.99">
                     <span class="unit"></span>
                   </div>
@@ -293,24 +301,9 @@
           </div>
         </div>
 
-        <div class="cfg-group" data-g="mode">
-          <button class="cfg-ghead" type="button" aria-expanded="false"><span class="gt">过滤与模式</span><span class="gnum">2 项</span><span class="chev">▾</span></button>
-          <div class="cfg-gbody">
-            <div class="cfg-grid">
-                <div class="cfg-item cfg-item--full">
-                  <div class="field-row check-row">
-                    <label>排除风险股 <span class="info-ico">i<span class="info-pop">勾选后过滤名称含 ST、退 的个股</span></span></label>
-                    <span class="check-wrap"><input type="checkbox" id="dim-excludeST" checked> 排除 ST / *ST / 退市</span>
-                  </div>
-                </div>
-                <div class="cfg-item cfg-item--full">
-                  <div class="field-row check-row">
-                    <label>入选模式 <span class="info-ico">i<span class="info-pop">取消后可查看未完全达标、仅差个别条件的个股</span></span></label>
-                    <span class="check-wrap"><input type="checkbox" id="dim-strict" checked> 严格模式：六维全部通过才入选</span>
-                  </div>
-                </div>
-            </div>
-          </div>
+        <div class="cfg-checks">
+          <label class="check-item"><input type="checkbox" id="dim-excludeST" checked> 排除 ST / *ST / 退市</label>
+          <label class="check-item"><input type="checkbox" id="dim-strict"> 严格模式：六维全部通过才入选</label>
         </div>
       </div>
     </div>
@@ -319,17 +312,17 @@
       <div class="toolbar">
         <div class="meta">
           <span><span class="dotlive"></span><b id="dim-metaState">未开始扫描</b></span>
+          <span id="dim-cacheInfo" class="cache-info"></span>
         </div>
         <div class="btns">
           <button class="ghost" id="dim-btnStop" disabled>中止</button>
           <button id="dim-btnScan">▶ 开始扫描</button>
         </div>
       </div>
-    </div>
-
-    <div class="panel" id="dim-funnelCard" style="display:none">
-      <div class="funnel" id="dim-funnel"></div>
-      <div class="meta-line" id="dim-meta"></div>
+      <div id="dim-funnelWrap" style="display:none">
+        <div class="funnel" id="dim-funnel"></div>
+        <div class="meta-line" id="dim-meta"></div>
+      </div>
     </div>
 
     <div class="panel" id="dim-resultCard">
@@ -545,7 +538,7 @@ const DIM = (() => {
   const LOGS = [];
   let LAST_HITS = [], LAST_CFG = null;
 
-  const CFG_DEFAULTS = { chipw: 12, winner: 0.75, netin: 1, volFactor: 1.5, minzt: 2, conc: 12, excludeST: true, strict: true };
+  const CFG_DEFAULTS = { chipw: 12, winner: 0.75, netin: 1, volFactor: 1.5, minzt: 2, conc: 12, excludeST: true, strict: false };
   function setState(txt) { const el = q('#dim-metaState'); if (el) el.textContent = txt; }
   function resetCfg() {
     q('#dim-chipw').value = CFG_DEFAULTS.chipw;
@@ -609,6 +602,92 @@ const DIM = (() => {
     return { ok, fail };
   }
 
+  /* ---------- 本地缓存（IndexedDB，1 小时有效） ---------- */
+  const CACHE_TTL = 60 * 60 * 1000;
+  const MEM = new Map();
+  let idbPromise = null, flushTimer = null, pendingWrites = new Map();
+  let klinePreloaded = false;
+
+  function idbOpen() {
+    if (idbPromise) return idbPromise;
+    idbPromise = new Promise(resolve => {
+      try {
+        const req = indexedDB.open("dimxx_cache_v2", 1);
+        req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv"); };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (e) { resolve(null); }
+    });
+    return idbPromise;
+  }
+
+  function memGet(key) {
+    const it = MEM.get(key);
+    if (!it) return null;
+    if (Date.now() - it.ts >= CACHE_TTL) { MEM.delete(key); return null; }
+    return it;
+  }
+
+  async function cacheGet(key) {
+    const m = memGet(key);
+    if (m) return m.v;
+    const db = await idbOpen(); if (!db) return null;
+    const rec = await new Promise(res => {
+      try {
+        const rq = db.transaction("kv", "readonly").objectStore("kv").get(key);
+        rq.onsuccess = () => res(rq.result || null);
+        rq.onerror = () => res(null);
+      } catch (e) { res(null); }
+    });
+    if (!rec || !rec.ts || Date.now() - rec.ts >= CACHE_TTL) return null;
+    MEM.set(key, rec);
+    return rec.v;
+  }
+
+  async function flushCache() {
+    flushTimer = null;
+    if (!pendingWrites.size) return;
+    const db = await idbOpen();
+    const items = Array.from(pendingWrites.entries());
+    pendingWrites = new Map();
+    if (!db) return;
+    try {
+      const tx = db.transaction("kv", "readwrite");
+      const st = tx.objectStore("kv");
+      for (const [k, rec] of items) st.put(rec, k);
+      await new Promise(r => { tx.oncomplete = r; tx.onerror = r; tx.onabort = r; });
+    } catch (e) { /* 缓存失败不影响主流程 */ }
+  }
+
+  function cacheSet(key, v) {
+    const rec = { ts: Date.now(), v };
+    MEM.set(key, rec);
+    pendingWrites.set(key, rec);
+    if (!flushTimer) flushTimer = setTimeout(flushCache, 500);
+  }
+
+  async function preloadKlineCache() {
+    const db = await idbOpen(); if (!db) return 0;
+    const now = Date.now(); let hit = 0;
+    await new Promise(res => {
+      try {
+        const tx = db.transaction("kv", "readonly");
+        const rq = tx.objectStore("kv").openCursor();
+        rq.onsuccess = () => {
+          const cur = rq.result; if (!cur) { res(); return; }
+          const k = cur.key, rec = cur.value;
+          if (typeof k === "string" && k.indexOf("k:") === 0 && rec && rec.ts && now - rec.ts < CACHE_TTL) { MEM.set(k, rec); hit++; }
+          cur.continue();
+        };
+        rq.onerror = () => res();
+        tx.onerror = () => res();
+      } catch (e) { res(); }
+    });
+    return hit;
+  }
+
+  function setCacheInfo(txt) { const el = q("#dim-cacheInfo"); if (el) el.textContent = txt || ""; }
+
   /* ---------- 数据源 ---------- */
   const SINA_SNAP  = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/jsonp_v2.php/__CB__/Market_Center.getHQNodeData';
   const SINA_KLINE = 'https://quotes.sina.cn/cn/api/jsonp_v2.php/__CB__/CN_MarketDataService.getKLineData';
@@ -617,6 +696,11 @@ const DIM = (() => {
   const EM_FIN     = 'https://datacenter-web.eastmoney.com/api/data/v1/get';
 
   async function fetchSnapshot(log) {
+    const cached = await cacheGet("snap_v2");
+    if (cached && Object.keys(cached).length) {
+      if (log) log(`票池命中本地缓存：${Object.keys(cached).length} 只`);
+      return cached;
+    }
     const out = {};
     let page = 1, empty = 0;
     while (page <= 80) {
@@ -645,10 +729,17 @@ const DIM = (() => {
       if (arr.length < 100) break;
       page++;
     }
+    if (!STOP && Object.keys(out).length) cacheSet("snap_v2", out);
     return out;
   }
 
   async function fetchKline(symbol, n = 130) {
+    const key = `k:${symbol}:${n}`;
+    if (klinePreloaded) {
+      const m = memGet(key); if (m) return m.v;
+    } else {
+      const c = await cacheGet(key); if (c) return c;
+    }
     const arr = await jsonpRetry(`${SINA_KLINE}?symbol=${symbol}&scale=240&ma=no&datalen=${n}`, 2, 12000);
     if (!Array.isArray(arr) || arr.length < 30) return null;
     const bars = [];
@@ -657,10 +748,13 @@ const DIM = (() => {
       if (!isFinite(o) || !isFinite(c) || !isFinite(h) || !isFinite(l) || !isFinite(v)) continue;
       bars.push({ date: r.day, open: o, close: c, high: h, low: l, vol: v });
     }
-    return bars.length >= 30 ? bars : null;
+    if (bars.length >= 30) { cacheSet(key, bars); return bars; }
+    return null;
   }
 
   async function fetchZtPool() {
+    const cachedZt = await cacheGet("zt");
+    if (cachedZt && cachedZt.pool && cachedZt.pool.length) return cachedZt;
     const now = new Date();
     for (let back = 0; back < 8; back++) {
       const d = new Date(now.getTime() - back * 86400000);
@@ -669,21 +763,36 @@ const DIM = (() => {
       try {
         const j = await jsonpRetry(`${EM_ZT}?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=500&sort=fbt:asc&date=${ds}&cb=__CB__`, 2, 15000);
         const pool = (j && j.data && j.data.pool) || [];
-        if (pool.length) return { date: ds, pool: pool.map(x => ({ code: x.c, name: x.n, pct: +x.zdp || 0, industry: x.hybk || '', lb: x.lbc || 1 })) };
+        if (pool.length) {
+          const res = { date: ds, pool: pool.map(x => ({ code: x.c, name: x.n, pct: +x.zdp || 0, industry: x.hybk || '', lb: x.lbc || 1 })) };
+          cacheSet("zt", res);
+          return res;
+        }
       } catch (e) { /* 继续回溯 */ }
     }
     return { date: null, pool: [] };
   }
 
   async function fetchBoards(code) {
+    const bkey = `b:${code}`;
+    const bc = await cacheGet(bkey);
+    if (bc) return bc;
     const mkt = /^(6|688|689)/.test(code) ? 1 : 0;
     try {
       const j = await jsonpRetry(`${EM_SLIST}?spt=3&fltt=2&invt=2&fields=f12,f14&secid=${mkt}.${code}&pn=1&pz=100&po=1&np=1&fid=f3&cb=__CB__`, 2, 12000);
-      return ((j && j.data && j.data.diff) || []).map(x => x.f14).filter(Boolean);
+      const list = ((j && j.data && j.data.diff) || []).map(x => x.f14).filter(Boolean);
+      if (list.length) cacheSet(bkey, list);
+      return list;
     } catch (e) { return []; }
   }
 
   async function fetchFinance(reportDate, log) {
+    const fkey = `fin:${reportDate}`;
+    const fc = await cacheGet(fkey);
+    if (fc && Object.keys(fc).length) {
+      if (log) log(`财报命中本地缓存：${Object.keys(fc).length} 家`);
+      return fc;
+    }
     const out = {};
     let page = 1;
     while (page <= 80) {
@@ -704,10 +813,13 @@ const DIM = (() => {
       if (data.length < 500) break;
       page++;
     }
+    if (Object.keys(out).length) cacheSet(fkey, out);
     return out;
   }
 
   async function guessReportDate() {
+    const rc = await cacheGet("rdate");
+    if (rc) return rc;
     const now = new Date();
     const y = now.getFullYear();
     const today = `${y}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -717,7 +829,7 @@ const DIM = (() => {
       try {
         const url = `${EM_FIN}?reportName=RPT_LICO_FN_CPD&columns=SECURITY_CODE&pageNumber=1&pageSize=1&sortColumns=SECURITY_CODE&sortTypes=1&filter=(REPORTDATE='${d}')`;
         const r = await fetch(url); const j = await r.json();
-        if ((j && j.result && j.result.count) || 0 > 1000) return d;
+        if ((j && j.result && j.result.count) || 0 > 1000) { cacheSet("rdate", d); return d; }
       } catch (e) { /* 试下一个 */ }
     }
     return `${y}-09-30`;
@@ -887,21 +999,43 @@ const DIM = (() => {
     q('#dim-result').innerHTML = h;
   }
 
+  function renderFunnel(f) {
+    const isNum = v => typeof v === "number" && isFinite(v);
+    const base = isNum(f.total) && f.total > 0 ? f.total : 1;
+    const val = v => isNum(v) ? v : "—";
+    const pct = (v, d) => isNum(v) ? (v / base * 100).toFixed(d) + "%" : "";
+    const items = [
+      ['全市场', val(f.total), ''],
+      ['K线可用', val(f.kline_ok), pct(f.kline_ok, 0)],
+      ['趋势', val(f.trend), pct(f.trend, 1)],
+      ['量能', val(f.volume_ok), pct(f.volume_ok, 1)],
+      ['筹码', val(f.chip_ok), pct(f.chip_ok, 1)],
+      ['资金', val(f.capital_ok), pct(f.capital_ok, 1)],
+      ['公式全过', val(f.formula_ok), pct(f.formula_ok, 2)],
+    ];
+    q('#dim-funnel').innerHTML = items.map(([k, v, p]) => `<div class="fitem"><div class="k">${k}</div><div class="v">${v}</div><div class="p">${p}</div></div>`).join('');
+    const zd = f.ztDate ? `${f.ztDate.slice(0, 4)}-${f.ztDate.slice(4, 6)}-${f.ztDate.slice(6, 8)}` : '—';
+    if (isNum(f.formula_ok)) {
+      q('#dim-meta').innerHTML = `财报期 <b>${f.rdate || '—'}</b>　·　涨停池 <b>${zd}</b>（${f.ztCount || 0} 只涨停）　·　耗时 <b>${f.secs || '—'}s</b>`;
+    } else {
+      q('#dim-meta').innerHTML = '<span class="flat">扫描后显示财报期 / 涨停池 / 耗时</span>';
+    }
+    q('#dim-funnelWrap').style.display = '';
+  }
+
   function finishScan(snap, funnel, hits, zt, t0, cfg, rdate) {
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
     setStage('完成', 100);
     setState(`完成 · 输出 ${hits.length} 只`);
-    q('#dim-funnelCard').style.display = '';
-    const base = funnel.total || 1;
-    const items = [
-      ['全市场', funnel.total, ''], ['K线可用', funnel.kline_ok, (funnel.kline_ok / base * 100).toFixed(0) + '%'],
-      ['趋势', funnel.trend, (funnel.trend / base * 100).toFixed(1) + '%'], ['量能', funnel.volume_ok, (funnel.volume_ok / base * 100).toFixed(1) + '%'],
-      ['筹码', funnel.chip_ok, (funnel.chip_ok / base * 100).toFixed(1) + '%'], ['资金', funnel.capital_ok, (funnel.capital_ok / base * 100).toFixed(1) + '%'],
-      ['公式全过', funnel.formula_ok, (funnel.formula_ok / base * 100).toFixed(2) + '%'],
-    ];
-    q('#dim-funnel').innerHTML = items.map(([k, v, p]) => `<div class="fitem"><div class="k">${k}</div><div class="v">${v}</div><div class="p">${p}</div></div>`).join('');
-    const zd = zt.date ? `${zt.date.slice(0, 4)}-${zt.date.slice(4, 6)}-${zt.date.slice(6, 8)}` : '—';
-    q('#dim-meta').innerHTML = `财报期 <b>${rdate || '—'}</b>　·　涨停池 <b>${zd}</b>（${zt.pool.length} 只涨停）　·　耗时 <b>${secs}s</b>`;
+    const fdata = {
+      total: funnel.total, kline_ok: funnel.kline_ok,
+      trend: funnel.trend, volume_ok: funnel.volume_ok, chip_ok: funnel.chip_ok,
+      capital_ok: funnel.capital_ok, formula_ok: funnel.formula_ok,
+      rdate: rdate || null, ztDate: zt.date, ztCount: zt.pool.length, secs, hits: hits.length,
+    };
+    renderFunnel(fdata);
+    cacheSet("funnel_v2", fdata);
+    setCacheInfo("已缓存 · 1 小时");
     renderHits(hits, cfg);
     log(`完成：输出 ${hits.length} 只，耗时 ${secs}s`);
   }
@@ -923,16 +1057,22 @@ const DIM = (() => {
     showProg(true);
     LAST_HITS = [];
     updateCnt();
-    q('#dim-funnelCard').style.display = 'none';
+    setCacheInfo("");
+    q('#dim-funnelWrap').style.display = 'none';
     q('#dim-result').innerHTML = '<div class="empty"><span class="spin"></span>正在拉取全市场行情…</div>';
     q('#dim-btnScan').disabled = true;
     q('#dim-btnStop').disabled = false;
     setState('扫描中…');
     try {
-      setStage('载入全 A 票池', 0);
+      setStage('准备本地缓存', 0);
+      klinePreloaded = false;
+      const klineHits = await preloadKlineCache();
+      klinePreloaded = true;
+      if (klineHits) { log(`本地缓存命中 K线 ${klineHits} 只（1 小时内有效）`); setCacheInfo(`K线缓存 ${klineHits} 只`); }
+
+      setStage('载入全 A 票池', 1);
       const snap = await fetchSnapshot(log);
-      if (cfg.excludeST) for (const code of Object.keys(snap)) if (/ST|退/i.test(snap[code].name)) delete snap[code];
-      const codes = Object.keys(snap);
+      const codes = Object.keys(snap).filter(code => !(cfg.excludeST && /ST|退/i.test(snap[code].name)));
       if (!codes.length) throw new Error('票池为空，可能是网络或接口异常');
       log(`票池 ${codes.length} 只`);
 
@@ -1057,6 +1197,12 @@ const DIM = (() => {
     q('#dim-btnCfgReset').addEventListener('click', () => { resetCfg(); toast('已恢复默认参数'); });
     mountCfgGroups(document.getElementById('dim-cfgBody'), 'dimxx_grp_v1');
     updateCnt();
+    (async () => {
+      const f = await cacheGet("funnel_v2");
+      if (f && f.total) { renderFunnel(f); setCacheInfo("缓存有效"); return; }
+      const snap = await cacheGet("snap_v2");
+      renderFunnel({ total: snap ? Object.keys(snap).length : null });
+    })();
   }
   return { init };
 })();
@@ -1830,7 +1976,7 @@ const DB = (() => {
       const items = g.keys.map(k => byKey[k]).filter(Boolean).map(cfgItemHtml).join("");
       return `<div class="cfg-group" data-g="${g.id}">`
         + `<button class="cfg-ghead" type="button" aria-expanded="${i === 0 ? "true" : "false"}">`
-        + `<span class="gt">${g.title}</span><span class="gnum">${g.keys.length} 项</span><span class="chev">▾</span></button>`
+        + `<span class="gt">${g.title}</span><span class="gnum">${g.keys.length} 项</span><span class="chev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 6.2L8 11l4.8-4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`
         + `<div class="cfg-gbody"><div class="cfg-grid">${items}</div></div></div>`;
     }).join("");
     mountCfgGroups(q("#db-cfgBody"), "dbxx_grp_v1");
